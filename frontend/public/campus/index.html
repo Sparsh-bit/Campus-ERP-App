@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#123f35">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Campus">
+<meta name="robots" content="noindex">
+<title>Concilio Campus</title>
+<link rel="manifest" href="app.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f2;color:#153c34;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+header{position:relative;isolation:isolate;overflow:hidden;background:#123f35;color:#fff;padding:calc(22px + env(safe-area-inset-top)) 22px 0;height:clamp(208px,29vh,274px);border-radius:0 0 28px 28px}
+.brand{display:flex;align-items:center;gap:9px;letter-spacing:-.45px;font-size:17px}
+.brand img{border-radius:11px}
+.brand b{font-weight:750}
+.scene{position:absolute;bottom:0;right:0;width:100%;max-height:80%;z-index:-1}
+h1{font-size:clamp(27px,7.6vw,36px);margin:24px 0 0;letter-spacing:-1.2px;font-weight:600;line-height:1.1}
+h1 span{color:#d4edaf}
+h2{margin:24px 0 15px;font-size:18px;letter-spacing:-.6px}
+section{padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+a{color:inherit;text-decoration:none;touch-action:manipulation}
+a:active{transform:scale(.98)}
+a:focus-visible,button:focus-visible{outline:3px solid #ce7e23;outline-offset:2px}
+.grid a,.pay{padding:15px;background:white;border:1px solid #dfe6df;border-radius:20px;box-shadow:0 3px 5px #183e3205;position:relative}
+i{display:grid;place-items:center;border-radius:14px;width:43px;height:43px;background:var(--tile,#d8f3e3);color:var(--ink,#1c684e);margin-bottom:15px}
+i svg,.arrow{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.arrow{width:17px;color:#698177;position:absolute;right:15px;top:20px}
+strong{display:block;letter-spacing:-.35px;font-size:16px}
+small{display:block;color:#546962;font-size:12px;line-height:1.4;margin-top:4px}
+.pay{margin:16px 0 6px;display:flex;gap:13px;align-items:center;background:#e2eddf;border:0}
+.pay i{background:#fff;margin:0}
+.pay .arrow{top:calc(50% - 11px)}
+footer{display:flex;justify-content:center;gap:4px 20px;flex-wrap:wrap;margin:8px 0;font-size:13px;font-weight:600}
+footer a,button{padding:14px 0}
+button{display:block;margin:auto;color:#315d4a;font:600 13px inherit;background:transparent;border:0;text-decoration:underline}
+dialog{width:min(90%,400px);border:0;border-radius:22px;color:#153c34;padding:24px;line-height:1.55}
+dialog::backdrop{background:#0e2b2488}
+dialog h2{margin:0}
+dialog button{background:#123f35;color:white;width:100%;border-radius:12px;text-decoration:none;font-size:16px}
+@media(max-width:360px){section{padding:0 14px}.grid{gap:9px}.grid a{padding:12px}footer{gap:0 14px}strong{font-size:15px}small{font-size:11px}}
+@media(display-mode:standalone){#install{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand"><img alt="" src="icon-192.png" width="36" height="36"><div><b>Concilio</b> Campus</div></div>
+  <h1>Welcome<br><span>to Campus</span></h1>
+  <svg aria-hidden="true" class="scene" viewBox="0 0 410 180" preserveAspectRatio="xMaxYMax meet">
+    <defs>
+      <g id="tree"><path d="M0 0v-42" stroke="#8cb9a2" stroke-width="4"/><path d="M0-70Q-29-10 0-15Q29-10 0-70" fill="#73ae85"/></g>
+      <g id="windows" fill="#255d53"><rect width="12" height="15"/><rect x="21" width="12" height="15"/></g>
+    </defs>
+    <circle fill="#ffda82" cx="335" cy="65" r="52"/>
+    <path d="M0 140Q70 127 136 144T280 120Q346 81 410 92V180H0" fill="#2f705c"/>
+    <path d="M196 133L201 80H373L378 143" fill="#f7deb1"/>
+    <path d="M189 84L204 68H372L388 84" fill="#de9466"/>
+    <use href="#windows" x="211" y="92"/><use href="#windows" x="334" y="92"/>
+    <use href="#windows" x="211" y="116"/><use href="#windows" x="334" y="116"/>
+    <path d="M289 60V12" stroke="#ffedae" stroke-width="2"/>
+    <path d="M290 12L316 19L290 26" fill="#fe995d"/>
+    <path d="M251 69L289 40L327 69V145H251" fill="#fff2cd"/>
+    <path d="M245 73L289 40L333 73" fill="none" stroke="#eb9969" stroke-width="8"/>
+    <circle cx="289" cy="72" r="12" fill="#fff" stroke="#397464" stroke-width="3"/>
+    <path d="M289 65V72L295 75" fill="none" stroke="#24534a" stroke-width="2"/>
+    <path d="M273 144V117A16 16 0 0 1 305 117V144" fill="#24534a"/>
+    <path d="M248 93H329M256 137H264M314 137H321" stroke="#eca369" stroke-width="5"/>
+    <use href="#tree" x="186" y="152"/><use href="#tree" x="162" y="166"/><use href="#tree" x="389" y="150"/>
+    <path d="M0 145Q80 172 161 147T410 142V180H0" fill="#53946a"/>
+    <path d="M0 165Q97 133 217 167T410 153V180H0" fill="#acd798"/>
+    <path d="M278 141Q253 151 275 160T270 180H320Q340 168 302 158T303 141" fill="#ffe3aa"/>
+    <path d="M194 42q8-2 12 5q2-8 11-9m10-14q7-1 10 4q2-6 8-7" fill="none" stroke="#a9d9bb" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+</header>
+<section>
+<h2>Choose your portal</h2>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="next" d="m9 5 7 7-7 7"/></defs></svg>
+<nav class="grid" aria-label="School sign-in">
+  <a href="/login?portal=family"><i><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 4a4 4 0 0 1 0 7m2 3q4 1 4 7"/></svg></i><strong>Parents</strong><small>Children, fees &amp; results</small></a>
+  <a href="/login?portal=staff" style="--tile:#e4eaff;--ink:#475ba3"><i><svg viewBox="0 0 24 24"><path d="M1 9 12 4 23 9 12 14ZM5 11v6q7 5 14 0v-6m3-1v7"/></svg></i><strong>Teachers &amp; staff</strong><small>Classes, leave &amp; pay</small></a>
+  <a href="/login?portal=office" style="--tile:#ffeed2;--ink:#9e5a19"><i><svg viewBox="0 0 24 24"><path d="M2 9 12 3 22 9ZM5 12v6m7-6v6m7-6v6M2 21h20"/></svg></i><strong>School office</strong><small>Admin, accounts &amp; HR</small></a>
+  <a href="/login?portal=gate" style="--tile:#fbe2dc;--ink:#a64234"><i><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8 12l3 3 5-6"/></svg></i><strong>Security</strong><small>Gate passes &amp; visitors</small></a>
+</nav>
+<a class="pay" href="/pay"><i><svg viewBox="0 0 24 24"><path d="M6 4h12M6 9h12M7 4c9 0 9 10 0 10l8 7"/></svg></i><div><strong>Pay school fees</strong><small>Continue without signing in</small></div></a>
+<footer><a href="/forgot-password">Forgot password?</a><a href="/signup">Request access</a><a href="/provider/login">Provider</a></footer>
+<button id="install" type="button">Add Campus to your home screen</button>
+<dialog><h2>Install Campus</h2><p>On iPhone, open this page in Safari, tap Share and choose Add to Home Screen. Turn on Open as Web App if offered.</p><p>On Android, open the browser menu and choose Install app or Add to Home screen.</p><form method="dialog"><button>Done</button></form></dialog>
+</section>
+</main>
+<script>
+for (const link of document.querySelectorAll('nav a,.pay')) {
+  link.insertAdjacentHTML('beforeend','<svg aria-hidden="true" class="arrow" viewBox="0 0 24 24"><use href="#next"/></svg>');
+}
+const install = document.querySelector('#install');
+if (navigator.standalone || location.host === 'appassets.androidplatform.net') install.remove();
+let promptInstall;
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); promptInstall=e; });
+install.onclick=async()=>{
+  if (!promptInstall) return document.querySelector('dialog').showModal();
+  await promptInstall.prompt();
+  promptInstall=null;
+};
+</script>
+</body>
+</html>

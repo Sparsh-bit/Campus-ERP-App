@@ -1,0 +1,34 @@
+name: Android verification
+on:
+  push:
+    paths:
+      - 'mobile/**'
+      - 'frontend/public/campus/**'
+      - '.github/workflows/mobile-ota.yml'
+  pull_request:
+    paths:
+      - 'mobile/**'
+      - 'frontend/public/campus/**'
+      - '.github/workflows/mobile-ota.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node --test mobile/verify.mjs
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Check Android SDK packages
+        run: |
+          if [[ ! -f "$ANDROID_HOME/platforms/android-35/android.jar" || ! -x "$ANDROID_HOME/build-tools/35.0.0/aapt2" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-35" "build-tools;35.0.0"
+          fi
+      - run: bash mobile/android/build.sh
