@@ -1,15 +1,8 @@
 name: Android verification
 on:
   push:
-    paths:
-      - 'mobile/**'
-      - 'frontend/public/campus/**'
-      - '.github/workflows/mobile-ota.yml'
+    branches: [main]
   pull_request:
-    paths:
-      - 'mobile/**'
-      - 'frontend/public/campus/**'
-      - '.github/workflows/mobile-ota.yml'
   workflow_dispatch:
 permissions:
   contents: read
