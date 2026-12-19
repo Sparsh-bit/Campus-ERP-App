@@ -1,0 +1,30 @@
+name: Publish signed Android installer
+on:
+  push:
+    branches: [main]
+    paths: ['downloads/**', '.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify package and release certificate
+        working-directory: downloads
+        run: |
+          set -euo pipefail
+          sha256sum --check SHA256SUMS
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify --print-certs Concilio-Campus.apk | grep -F 'Signer #1 certificate SHA-256 digest: bf488574470043d4b29af44579b39844d98778da5fc8387f802aaa59c7ef9584'
+          version=$("$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging Concilio-Campus.apk | sed -n "s/^package: name='solutions.concilio.campus'.*versionName='\\([^']*\\)'.*/\\1/p")
+          [[ "$version" =~ ^[0-9]+[.][0-9]+[.][0-9]+$ ]]
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - name: Publish versioned APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "v$VERSION" downloads/Concilio-Campus.apk downloads/SHA256SUMS --target "$GITHUB_SHA" --title "Concilio Campus $VERSION" --notes 'Signed Android installer for Android 8 and newer. Requires the existing Campus credentials and an internet connection. Uninstall any earlier test-signed build first.'
