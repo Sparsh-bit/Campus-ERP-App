@@ -22,7 +22,7 @@ public final class CampusActivity extends Activity {
     private static final String SITE = "https://campus.concilio.solutions";
     private static final String ASSETS = "https://appassets.androidplatform.net";
     private static final String HOME = ASSETS + "/index.html";
-    private static final int PICK = 10, SAVE = 11, AUDIO = 12;
+    private static final int PICK = 10, SAVE = 11, AUDIO = 12, NOTIFY = 13;
     private WebView web;
     private ProgressBar loading;
     private LinearLayout toolbar;
@@ -56,7 +56,7 @@ public final class CampusActivity extends Activity {
         setContentView(root);
         WebSettings settings = web.getSettings();
         settings.setJavaScriptEnabled(true);
-        settings.setUserAgentString(settings.getUserAgentString() + " ConcilioCampus/1.0");
+        settings.setUserAgentString(settings.getUserAgentString() + " ConcilioCampus/1.1");
         settings.setDomStorageEnabled(true);
         settings.setAllowFileAccess(false);
         settings.setAllowContentAccess(false);
@@ -67,7 +67,42 @@ public final class CampusActivity extends Activity {
         web.setWebViewClient(new Pages());
         web.setWebChromeClient(new Chrome());
         web.setDownloadListener((url, agent, disposition, mime, size) -> external(Uri.parse(url)));
-        home();
+        if (android.os.Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                android.window.OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
+        }
+        open(getIntent());
+    }
+
+    /** A tapped message opens its own page; only a path on our site is accepted. */
+    private void open(Intent intent) {
+        String path = intent == null ? null : intent.getStringExtra(Messages.PATH);
+        if (path != null && path.matches("/[a-z][a-z/-]*")) web.loadUrl(SITE + path);
+        else home();
+    }
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        if (intent.hasExtra(Messages.PATH)) { setIntent(intent); open(intent); }
+    }
+
+    /** The signed-in page hands over, or withdraws, the key that fetches this person's messages. */
+    private void messages(JSONObject request) throws Exception {
+        if (request.optBoolean("off")) { Messages.stop(this); return; }
+        if (request.optBoolean("check")) { Messages.checkNow(this); return; }
+        String url = request.getString("url");
+        if (!Messages.FEED.equals(url)) return;
+        Messages.start(this, url, request.getString("token"), request.getLong("after"));
+        if (android.os.Build.VERSION.SDK_INT >= 33 && Messages.askOnce(this) &&
+            checkSelfPermission("android.permission.POST_NOTIFICATIONS") != PackageManager.PERMISSION_GRANTED)
+            requestPermissions(new String[]{"android.permission.POST_NOTIFICATIONS"}, NOTIFY);
+    }
+
+    /**
+     * Payment opens in the phone's browser. Bank verification windows and UPI apps are not
+     * dependable inside an embedded page, and a payment is the wrong thing to have stop half way.
+     */
+    private void pay(String path) {
+        if (path.matches("/pay/[A-Za-z0-9%_-]+#key=[A-Za-z0-9._-]+")) external(Uri.parse(SITE + path + "&app=1"));
     }
 
     private int dp(int value) { return Math.round(value * getResources().getDisplayMetrics().density); }
@@ -135,11 +170,13 @@ public final class CampusActivity extends Activity {
             }
             if (url.equals(SITE + "/campus/index.html")) { home(); return true; }
             if (campus(url)) return false;
-            if (req.hasGesture() || "upi".equals(uri.getScheme())) external(uri);
+            if (req.hasGesture()) external(uri);
             else tell("Open this page in your browser to continue.");
             return true;
         }
         @Override public void onPageStarted(WebView view, String url, android.graphics.Bitmap icon) {
+            if (audio != null) { audio.deny(); audio = null; }
+            if (upload != null) { upload.onReceiveValue(null); upload = null; }
             failed = false;
             if (channel != null) { channel.close(); channel = null; }
             toolbar.setVisibility(HOME.equals(url) ? View.GONE : View.VISIBLE);
@@ -149,6 +186,9 @@ public final class CampusActivity extends Activity {
                 web.clearHistory();
             }
             if (!failed && campus(url) && url.equals(web.getUrl())) connectDocuments();
+            if (campus(url) && Arrays.asList("/login", "/provider/login").contains(Uri.parse(url).getPath())) {
+                Messages.stop(CampusActivity.this);
+            }
             CookieManager.getInstance().flush();
         }
         @Override public void onReceivedError(WebView view, WebResourceRequest req, WebResourceError error) {
@@ -209,6 +249,14 @@ public final class CampusActivity extends Activity {
             @Override public void onMessage(WebMessagePort port, WebMessage message) {
                 if (port != channel || !campus(web.getUrl())) return;
                 if ("print".equals(message.getData())) { printPage(); return; }
+                if (message.getData() != null && message.getData().startsWith("{\"notify\":")) {
+                    try { messages(new JSONObject(message.getData()).getJSONObject("notify")); } catch (Exception ignored) { }
+                    return;
+                }
+                if (message.getData() != null && message.getData().startsWith("{\"pay\":")) {
+                    try { pay(new JSONObject(message.getData()).getString("pay")); } catch (Exception ignored) { }
+                    return;
+                }
                 if (pendingSave != null) return;
                 try {
                     JSONObject file = new JSONObject(message.getData());
@@ -224,6 +272,7 @@ public final class CampusActivity extends Activity {
         web.evaluateJavascript("window.addEventListener('message',function init(e){"+
             "if(e.data!=='campus:documents'||!e.ports[0]||e.source)return;window.removeEventListener('message',init);"+
             "const port=e.ports[0];window.print=()=>port.postMessage('print');"+
+            "window.campusNotify=m=>port.postMessage(JSON.stringify({notify:m}));window.campusPay=p=>port.postMessage(JSON.stringify({pay:p}));window.dispatchEvent(new Event('campus:app'));"+
             // The site's CSP disallows fetching blob: URLs. Capture the Blob synchronously
             // before exporters revoke its URL immediately after triggering the click.
             "const blobs=new Map(),create=URL.createObjectURL.bind(URL),revoke=URL.revokeObjectURL.bind(URL);"+

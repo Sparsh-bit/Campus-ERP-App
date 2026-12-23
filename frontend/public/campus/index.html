@@ -39,6 +39,9 @@ small{display:block;color:#546962;font-size:12px;line-height:1.4;margin-top:4px}
 .pay .arrow{top:calc(50% - 11px)}
 footer{display:flex;justify-content:center;gap:4px 20px;flex-wrap:wrap;margin:8px 0;font-size:13px;font-weight:600}
 footer a,button{padding:14px 0}
+details{font-size:14px;line-height:1.5;padding:0 8px 12px}
+summary{padding:12px 0;text-align:center;font-weight:600;cursor:pointer}
+details a{text-decoration:underline;overflow-wrap:anywhere}
 button{display:block;margin:auto;color:#315d4a;font:600 13px inherit;background:transparent;border:0;text-decoration:underline}
 dialog{width:min(90%,400px);border:0;border-radius:22px;color:#153c34;padding:24px;line-height:1.55}
 dialog::backdrop{background:#0e2b2488}
@@ -96,7 +99,12 @@ a,button{transition:transform .15s,background-color .15s}
   <a href="/login?portal=gate" style="--tile:#fbe2dc;--ink:#a64234"><i><svg viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5ZM8 12l3 3 5-6"/></svg></i><strong>Security</strong><small>Gate passes &amp; visitors</small></a>
 </nav>
 <a class="pay" href="/pay"><i><svg viewBox="0 0 24 24"><path d="M6 4h12M6 9h12M7 4c9 0 9 10 0 10l8 7"/></svg></i><div><strong>Pay school fees</strong><small>Continue without signing in</small></div></a>
-<footer><a href="/forgot-password">Forgot password?</a><a href="/signup">Request access</a><a href="/provider/login">Provider</a></footer>
+<footer><a href="/forgot-password">Forgot password?</a><a href="/signup">Request access</a><a href="/provider/login">Provider</a><a href="/privacy">Privacy</a></footer>
+<details>
+<summary>Request account deletion</summary>
+<p>To request deletion of your Concilio Campus login and associated personal data, email <a href="mailto:team@concilio.solutions?subject=Concilio%20Campus%20account%20deletion">team@concilio.solutions</a> with your school name and role. Do not send passwords, identity documents or student records.</p>
+<p>The school must verify your identity. It may need to retain official records such as admission registers and fee receipts for the legally required period. Ask your school which retention period applies.</p>
+</details>
 <button id="install" type="button">Add Campus to your home screen</button>
 <dialog><h2>Install Campus</h2><p>On iPhone, open this page in Safari, tap Share and choose Add to Home Screen. Turn on Open as Web App if offered.</p><p>On Android, open the browser menu and choose Install app or Add to Home screen.</p><form method="dialog"><button>Done</button></form></dialog>
 </section>
